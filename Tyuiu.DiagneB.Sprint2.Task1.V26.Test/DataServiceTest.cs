@@ -1,3 +1,8 @@
+using System;
+using System.IO;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Tyuiu.DiagneB.Sprint2.Task1.V26.Lib;
 
@@ -7,21 +12,11 @@ namespace Tyuiu.DiagneB.Sprint2.Task1.V26.Test
     public class DataServiceTest
     {
         [TestMethod]
-        public void ValidCalculation()
+        public void ValidDataServiceTest()
         {
             DataService ds = new DataService();
-            int a = 654;
-            int b = 671;
-            int c = 874;
-            int d = 137;
 
-            bool[] res = ds.Calculate(a, b, c, d);
-            bool[] expected = new bool[] { true, true, true, false, true, false };
-
-            for (int i = 0; i < 6; i++)
-            {
-                Assert.AreEqual(expected[i], res[i]);
-            }
+            CollectionAssert.AreEqual(new bool[] { true, true, true, false, true, false }, ds.GetLogicOperations(654, 671, 874, 137));
         }
     }
 }

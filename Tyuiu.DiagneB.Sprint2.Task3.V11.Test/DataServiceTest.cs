@@ -1,3 +1,8 @@
+using System;
+using System.IO;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Tyuiu.DiagneB.Sprint2.Task3.V11.Lib;
 
@@ -7,43 +12,18 @@ namespace Tyuiu.DiagneB.Sprint2.Task3.V11.Test
     public class DataServiceTest
     {
         [TestMethod]
-        public void ValidCalculation_PositiveX()
+        public void ValidDataServiceTest()
         {
             DataService ds = new DataService();
-            double x = 5;
-            double res = ds.Calculate(x);
-            double expected = Math.Round(5 + Math.Pow((5 - 15) / (5 - 19), 5), 3);
-            Assert.AreEqual(expected, Math.Round(res, 3));
-        }
 
-        [TestMethod]
-        public void ValidCalculation_ZeroX()
-        {
-            DataService ds = new DataService();
-            double x = 0;
-            double res = ds.Calculate(x);
-            double expected = Math.Round((0 - Math.Cos(0) + 10) / (0 - Math.Sin(0) + 12), 3);
-            Assert.AreEqual(expected, Math.Round(res, 3));
-        }
-
-        [TestMethod]
-        public void ValidCalculation_NegativeX_BetweenMinus15AndZero()
-        {
-            DataService ds = new DataService();
-            double x = -5;
-            double res = ds.Calculate(x);
-            double expected = Math.Round(Math.Pow(1 + 1 / Math.Pow(-5, 2), -5), 3);
-            Assert.AreEqual(expected, Math.Round(res, 3));
-        }
-
-        [TestMethod]
-        public void ValidCalculation_XLessThanMinus15()
-        {
-            DataService ds = new DataService();
-            double x = -20;
-            double res = ds.Calculate(x);
-            double expected = Math.Round(-20 + 10 * (-20) - (1 / -20), 3);
-            Assert.AreEqual(expected, Math.Round(res, 3));
+            double wait0 = 3.422;
+            Assert.AreEqual(wait0, ds.Calculate(3), 0.000001);
+            double wait1 = 0.75;
+            Assert.AreEqual(wait1, ds.Calculate(0), 0.000001);
+            double wait2 = 0.931;
+            Assert.AreEqual(wait2, ds.Calculate(-14), 0.000001);
+            double wait3 = -219.95;
+            Assert.AreEqual(wait3, ds.Calculate(-20), 0.000001);
         }
     }
 }

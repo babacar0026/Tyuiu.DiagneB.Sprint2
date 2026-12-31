@@ -1,3 +1,8 @@
+using System;
+using System.IO;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Tyuiu.DiagneB.Sprint2.Task4.V17.Lib;
 
@@ -7,25 +12,20 @@ namespace Tyuiu.DiagneB.Sprint2.Task4.V17.Test
     public class DataServiceTest
     {
         [TestMethod]
-        public void ValidCalculation_FirstBranch()
+        public void ValidDataServiceTest()
         {
             DataService ds = new DataService();
-            double x = 30;
-            double y = 4;
-            double res = ds.Calculate(x, y);
-            double expected = Math.Round(Math.Pow(6 + 2 / x, y), 3);
-            Assert.AreEqual(expected, Math.Round(res, 3));
-        }
 
-        [TestMethod]
-        public void ValidCalculation_SecondBranch()
-        {
-            DataService ds = new DataService();
-            double x = 10;
-            double y = 5;
-            double res = ds.Calculate(x, y);
-            double expected = Math.Round(y + 12 / x, 3);
-            Assert.AreEqual(expected, Math.Round(res, 3));
+            double wait0 = 6.002;
+            Assert.AreEqual(wait0, ds.Calculate(30, 1), 0.000001);
+            double wait1 = 1.0;
+            Assert.AreEqual(wait1, ds.Calculate(30, 0), 0.000001);
+            double wait2 = 7.0;
+            Assert.AreEqual(wait2, ds.Calculate(2, 4), 0.000001);
+            double wait3 = 6.003;
+            Assert.AreEqual(wait3, ds.Calculate(24, 1), 0.000001);
+            double wait4 = 16.0;
+            Assert.AreEqual(wait4, ds.Calculate(1, 4), 0.000001);
         }
     }
 }

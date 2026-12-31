@@ -1,3 +1,8 @@
+using System;
+using System.IO;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Tyuiu.DiagneB.Sprint2.Task2.V28.Lib;
 
@@ -7,13 +12,15 @@ namespace Tyuiu.DiagneB.Sprint2.Task2.V28.Test
     public class DataServiceTest
     {
         [TestMethod]
-        public void ValidCalculation()
+        public void ValidDataServiceTest()
         {
             DataService ds = new DataService();
 
-            // TODO: Ajouter des tests cohérents avec la zone hachurée une fois la condition connue
-            bool res = ds.Calculate(0, 0);
-            Assert.IsFalse(res);
+            Assert.AreEqual(true, ds.CheckDotInShadedArea(2, 4));
+            Assert.AreEqual(true, ds.CheckDotInShadedArea(7, 7));
+            Assert.AreEqual(true, ds.CheckDotInShadedArea(3, 3));
+            Assert.AreEqual(false, ds.CheckDotInShadedArea(1, 1));
+            Assert.AreEqual(false, ds.CheckDotInShadedArea(15, 15));
         }
     }
 }
